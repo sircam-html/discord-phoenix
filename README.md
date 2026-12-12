@@ -1,24 +1,24 @@
 # Discord Phoenix (Nix)
 
-Flake para ejecutar [Discord Phoenix](https://github.com/RoxasYTB/project-phoenix) en Linux x86_64 con el binario oficial del release, usando un **perfil efímero** por defecto.
+Nix flake to run [Discord Phoenix](https://github.com/RoxasYTB/project-phoenix) on Linux x86_64 using the official release binary, with a **throwaway profile** by default.
 
-> Proyecto no oficial. No está afiliado ni respaldado por Discord Inc. Usar clientes de terceros puede violar los Términos de Servicio de Discord; usalo bajo tu responsabilidad.
+> Unofficial project. Not affiliated with or endorsed by Discord Inc. Third-party clients may violate Discord's Terms of Service; use at your own risk.
 
-## Requisitos
+## Requirements
 
-- Nix con flakes habilitados.
-- Linux x86_64 con Wayland o X11.
-- Drivers gráficos funcionando (Vulkan o OpenGL; en NixOS, `hardware.graphics.enable = true`).
+- Nix with flakes enabled.
+- Linux x86_64 with Wayland or X11.
+- Working graphics drivers (Vulkan or OpenGL; on NixOS, `hardware.graphics.enable = true`).
 
-## Uso
+## Usage
 
-Directo desde GitHub:
+Straight from GitHub:
 
 ```bash
 nix run github:sircam-html/discord-phoenix
 ```
 
-O clonando el repo:
+Or clone the repo:
 
 ```bash
 git clone https://github.com/sircam-html/discord-phoenix
@@ -26,43 +26,43 @@ cd discord-phoenix
 nix run .
 ```
 
-## Modo efímero
+## Ephemeral mode
 
-Por defecto, cada ejecución:
+By default, every run:
 
-- crea un perfil temporal nuevo,
-- guarda ahí configuración y caché,
-- lo borra al cerrar la app,
-- no escribe el token en el keyring del sistema (la sesión dura solo mientras la app está abierta).
+- creates a fresh temporary profile,
+- keeps configuration and cache there,
+- deletes it when the app exits,
+- does not write the token to the system keyring (the session only lasts while the app is open).
 
-Variables opcionales:
+Optional variables:
 
 ```bash
-# Perfil y keyring persistentes, como una instalación normal
+# Persistent profile and keyring, like a normal install
 PHOENIX_EPHEMERAL=0 nix run .
 
-# Usar un directorio aislado propio (no se borra automáticamente)
-PHOENIX_DATA_DIR=/tmp/mi-phoenix nix run .
+# Use your own isolated directory (not deleted automatically)
+PHOENIX_DATA_DIR=/tmp/my-phoenix nix run .
 ```
 
-## Instalar el lanzador
+## Install the launcher
 
 ```bash
 nix profile install github:sircam-html/discord-phoenix
 ```
 
-Esto agrega el comando `discord-phoenix` y la entrada de escritorio al perfil de Nix. Las ejecuciones siguen siendo efímeras salvo que uses `PHOENIX_EPHEMERAL=0`.
+This adds the `discord-phoenix` command and the desktop entry to your Nix profile. Runs are still ephemeral unless you set `PHOENIX_EPHEMERAL=0`.
 
-## Actualizar Discord Phoenix
+## Updating Discord Phoenix
 
-La versión está fijada en `flake.nix` (`version` y `srcHash`). Para actualizarla, cambiá ambos valores con el hash del nuevo tarball.
+The version is pinned in `flake.nix` (`version` and `srcHash`). To update it, change both values using the hash of the new tarball.
 
-Para actualizar solo nixpkgs:
+To update only nixpkgs:
 
 ```bash
 nix flake update
 ```
 
-## Estado
+## Status
 
-Probado en NixOS con Wayland y una NVIDIA RTX 3070 (Vulkan). El paquete es solo para `x86_64-linux` porque usa el binario precompilado del release.
+Tested on NixOS with Wayland and an NVIDIA RTX 3070 (Vulkan). The package is `x86_64-linux` only because it uses the prebuilt release binary.
