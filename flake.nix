@@ -97,6 +97,11 @@
             # Nix store copy.
             export PHX_NO_UPDATE_CHECK=''${PHX_NO_UPDATE_CHECK:-1}
 
+            # Phoenix asks the compositor to open the main window maximized.
+            # Restore a normal 1280x720 window instead. Format:
+            #   w,x,y,width,height   (w = windowed, m = maximized, f = fullscreen)
+            export PHOENIX_RESTORE_BOUNDS=''${PHOENIX_RESTORE_BOUNDS:-w,120,120,1280,720}
+
             profile=
             if [ -z "''${PHOENIX_DATA_DIR:-}" ] && [ "''${PHOENIX_EPHEMERAL:-1}" != 0 ]; then
               base=''${XDG_RUNTIME_DIR:-''${TMPDIR:-/tmp}}
