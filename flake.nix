@@ -131,9 +131,6 @@
             runHook postInstall
           '';
 
-          # autoPatchelfHook runs after installPhase by default.
-          dontPatchELF = false;
-
           meta = with lib; {
             description = "Unofficial native Discord client (prebuilt release, throwaway profile by default)";
             homepage = "https://github.com/RoxasYTB/project-phoenix";
@@ -154,9 +151,10 @@
         default = {
           type = "app";
           program = "${self.packages.${system}.default}/bin/discord-phoenix";
+          meta.description = "Run Discord Phoenix with a throwaway profile";
         };
       });
 
-      formatter = nixpkgs.lib.genAttrs systems (system: nixpkgs.legacyPackages.${system}.nixfmt-rfc-style);
+      formatter = nixpkgs.lib.genAttrs systems (system: nixpkgs.legacyPackages.${system}.nixfmt);
     };
 }
