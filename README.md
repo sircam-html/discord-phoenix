@@ -45,6 +45,34 @@ PHOENIX_EPHEMERAL=0 nix run .
 PHOENIX_DATA_DIR=/tmp/my-phoenix nix run .
 ```
 
+## Window size
+
+Phoenix requests a maximized window by default. The flake overrides that with a normal 1280x720 window using Phoenix's own `PHOENIX_RESTORE_BOUNDS` variable.
+
+Format: `w,x,y,width,height`, where `w` is windowed, `m` is maximized and `f` is fullscreen.
+
+```bash
+# Open as a 1600x900 window at (100,100)
+PHOENIX_RESTORE_BOUNDS='w,100,100,1600,900' nix run .
+
+# Let Phoenix start maximized again
+PHOENIX_RESTORE_BOUNDS='m,0,0,1280,720' nix run .
+```
+
+## Desktop entry
+
+The repo includes `discord-phoenix.desktop`, which launches the app straight from GitHub (`nix run github:sircam-html/discord-phoenix`), plus its icon.
+
+Install it for your user:
+
+```bash
+install -Dm644 discord-phoenix.desktop ~/.local/share/applications/discord-phoenix.desktop
+install -Dm644 discord-phoenix.png ~/.local/share/icons/hicolor/512x512/apps/discord-phoenix.png
+update-desktop-database ~/.local/share/applications 2>/dev/null || true
+```
+
+After that, launch **Discord Phoenix** from your application menu.
+
 ## Install the launcher
 
 ```bash
